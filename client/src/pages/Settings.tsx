@@ -343,11 +343,11 @@ export default function Settings() {
                   <div className="font-medium">Open</div>
                   <div className="font-medium">Close</div>
                   {["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"].map((day) => (
-                    <>
-                      <div key={day}>{day}</div>
-                      <Input type="time" defaultValue="09:00" />
-                      <Input type="time" defaultValue="17:00" />
-                    </>
+                    <div key={day} className="contents">
+                      <div>{day}</div>
+                      <Input type="time" defaultValue="09:00" data-testid={`input-${day.toLowerCase()}-open`} />
+                      <Input type="time" defaultValue="17:00" data-testid={`input-${day.toLowerCase()}-close`} />
+                    </div>
                   ))}
                 </div>
               </div>
