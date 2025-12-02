@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clinic Management System</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <h1>ClinicHub</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#" data-page="dashboard" class="nav-link active">Dashboard</a></li>
+                <li><a href="#" data-page="patients" class="nav-link">Patients</a></li>
+                <li><a href="#" data-page="appointments" class="nav-link">Appointments</a></li>
+                <li><a href="#" data-page="medical-records" class="nav-link">Medical Records</a></li>
+                <li><a href="#" data-page="prescriptions" class="nav-link">Prescriptions</a></li>
+                <li><a href="#" data-page="billing" class="nav-link">Billing</a></li>
+                <li><a href="#" data-page="settings" class="nav-link">Settings</a></li>
+            </ul>
+        </nav>
+
+        <main class="main-content">
+            <header class="header">
+                <h2 id="page-title">Dashboard</h2>
+                <div class="header-actions">
+                    <button class="btn btn-primary" id="btn-add">Add New</button>
+                    <div class="user-menu">
+                        <span>Welcome, Admin</span>
+                    </div>
+                </div>
+            </header>
+
+            <div class="content-area">
+                <!-- Dashboard Page -->
+                <div id="dashboard" class="page active">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <h3>Total Patients</h3>
+                            <p class="stat-number" id="stat-patients">0</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Appointments Today</h3>
+                            <p class="stat-number" id="stat-appointments">0</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Pending Prescriptions</h3>
+                            <p class="stat-number" id="stat-prescriptions">0</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Revenue (This Month)</h3>
+                            <p class="stat-number" id="stat-revenue">$0</p>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-grid">
+                        <div class="card">
+                            <h3>Recent Appointments</h3>
+                            <table id="recent-appointments-table" class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Patient</th>
+                                        <th>Date</th>
+                                        <th>Time</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Patients Page -->
+                <div id="patients" class="page">
+                    <div class="page-actions">
+                        <input type="text" id="search-patients" class="search-input" placeholder="Search patients...">
+                        <button class="btn btn-primary" id="add-patient-btn">Add Patient</button>
+                    </div>
+                    <div id="patients-list" class="list-container"></div>
+                </div>
+
+                <!-- Appointments Page -->
+                <div id="appointments" class="page">
+                    <div class="page-actions">
+                        <button class="btn btn-primary" id="add-appointment-btn">Schedule Appointment</button>
+                    </div>
+                    <div id="appointments-list" class="list-container"></div>
+                </div>
+
+                <!-- Medical Records Page -->
+                <div id="medical-records" class="page">
+                    <div class="page-actions">
+                        <button class="btn btn-primary" id="add-record-btn">Add Record</button>
+                    </div>
+                    <div id="records-list" class="list-container"></div>
+                </div>
+
+                <!-- Prescriptions Page -->
+                <div id="prescriptions" class="page">
+                    <div class="page-actions">
+                        <button class="btn btn-primary" id="add-prescription-btn">New Prescription</button>
+                    </div>
+                    <div id="prescriptions-list" class="list-container"></div>
+                </div>
+
+                <!-- Billing Page -->
+                <div id="billing" class="page">
+                    <div class="page-actions">
+                        <button class="btn btn-primary" id="add-billing-btn">New Invoice</button>
+                    </div>
+                    <div id="billing-list" class="list-container"></div>
+                </div>
+
+                <!-- Settings Page -->
+                <div id="settings" class="page">
+                    <div class="card">
+                        <h3>Clinic Settings</h3>
+                        <form id="settings-form" class="form">
+                            <div class="form-group">
+                                <label>Clinic Name</label>
+                                <input type="text" id="clinic-name" class="form-input" placeholder="Enter clinic name">
+                            </div>
+                            <div class="form-group">
+                                <label>Phone Number</label>
+                                <input type="tel" id="clinic-phone" class="form-input" placeholder="Enter phone number">
+                            </div>
+                            <div class="form-group">
+                                <label>Email Address</label>
+                                <input type="email" id="clinic-email" class="form-input" placeholder="Enter email address">
+                            </div>
+                            <div class="form-group">
+                                <label>Address</label>
+                                <textarea id="clinic-address" class="form-input" placeholder="Enter clinic address"></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Save Settings</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal for forms -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <form id="modal-form" class="form"></form>
+        </div>
+    </div>
+
+    <!-- Toast notification -->
+    <div id="toast" class="toast"></div>
+
+    <script src="assets/js/app.js"></script>
+</body>
+</html>
